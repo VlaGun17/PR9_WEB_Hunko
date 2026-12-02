@@ -1,0 +1,50 @@
+### 1. Реєстрація (роль PATIENT)
+POST http://localhost:3002/auth/register
+Content-Type: application/json
+
+{
+  "email": "patient@example.com",
+  "password": "strongPassword123"
+}
+
+### 2. Логін
+# @name login
+POST http://localhost:3002/auth/login
+Content-Type: application/json
+
+{
+  "email": "patient@example.com",
+  "password": "strongPassword123"
+}
+
+### 3. Профіль
+@token = {{login.response.body.accessToken}}
+
+GET http://localhost:3002/auth/me
+Authorization: Bearer {{token}}
+
+### 4. Публічний перегляд (без токена) -> 200
+GET http://localhost:3002/items
+
+### 5. Створення товару користувачем PATIENT -> 403 Forbidden
+POST http://localhost:3002/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Парацетамол",
+  "price": 50
+}
+
+### 6. Видалення товару користувачем PATIENT -> 403 Forbidden
+DELETE http://localhost:3002/items/a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d
+Authorization: Bearer {{token}}
+
+### 7. Створення без токена -> 401 Unauthorized
+POST http://localhost:3002/items
+Content-Type: application/json
+
+{
+  "title": "Парацетамол",
+  "price": 50
+}
